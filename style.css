@@ -1,0 +1,43 @@
+:root{--bg:#050d18;--panel:#07111f;--blue:#0088ff;--line:rgba(0,136,255,.35);--text:#d4e3f3;--muted:#8fa9c4;--red:#ff5d6c;--ok:#3ee6a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 0,#0a1c36 0,var(--bg) 55%) var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,'Segoe UI',Arial,sans-serif}
+.grid{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,136,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,136,255,.05) 1px,transparent 1px);background-size:44px 44px}
+.wrap{position:relative;max-width:780px;margin:0 auto;padding:0 20px}
+header{padding-top:36px;padding-bottom:20px}
+.brand{font-family:'Share Tech Mono',monospace;color:var(--blue);text-decoration:none}
+h1{font:900 clamp(30px,6vw,50px)/1.15 Orbitron,sans-serif;color:#fff;margin:22px 0 16px;text-shadow:0 0 24px var(--line)}
+.lede{font-size:18px;color:#b3cde6;max-width:60ch}
+.drives{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+.drive{border:1px solid var(--line);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:4px}
+.drive b{color:#fff;font-size:15px}.drive span:last-child{font:13px 'Share Tech Mono',monospace;color:var(--ok)}
+.led{width:100%;height:5px;background:var(--ok);box-shadow:0 0 12px var(--ok);margin-bottom:8px}
+.drive.dead{border-color:var(--red)}.dead .led{background:var(--red);box-shadow:0 0 12px var(--red);animation:blink 1s steps(2,start) 4}.drive.dead span:last-child{color:var(--red)}
+@keyframes blink{to{opacity:.2}}
+.promise{border-left:3px solid var(--blue);padding:4px 0 4px 14px}.promise b{color:#fff}
+.btn,button{font-family:Inter,system-ui,sans-serif;font-weight:700;cursor:pointer;border:1px solid var(--blue);background:var(--blue);color:#001226}
+.btn{display:inline-block;text-decoration:none;padding:13px 24px;margin-top:20px}
+button{font-size:13px;padding:5px 14px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.status{position:sticky;top:0;z-index:5;background:rgba(5,13,24,.96);border-block:1px solid var(--line);padding:9px 0}
+.status .wrap{display:flex;align-items:center;gap:12px;font:13px 'Share Tech Mono',monospace}
+progress{flex:1;height:10px;appearance:none;border:1px solid var(--line);background:var(--panel)}
+progress::-webkit-progress-bar{background:var(--panel)}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}
+nav ol{columns:2;margin:28px 0 12px;padding-left:24px}nav li{break-inside:avoid;color:var(--muted)}
+a{color:#4db0ff}
+.hint{color:var(--muted);font-size:14px}
+.panel{background:rgba(7,17,31,.94);border:1px solid var(--line);padding:22px;margin:24px 0;scroll-margin-top:64px}
+h2{font:700 19px/1.35 Orbitron,sans-serif;color:#fff;display:flex;gap:12px;margin-bottom:14px}.num{color:var(--blue);min-width:1.6em}
+.panel p{margin:10px 0}.panel p b{color:#fff}
+.chk{display:flex;gap:12px;margin:11px 0;cursor:pointer}.chk input{width:19px;height:19px;margin-top:3px;flex:none;accent-color:var(--blue)}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+.panel p.warn{border:1px solid #d99a2b;background:#2a1f0a;color:#ffe3ad;padding:12px 14px}
+.prompt{border:1px solid var(--line);background:#020912;margin:14px 0}
+.pbar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line);color:var(--muted);font:13px 'Share Tech Mono',monospace}
+pre{padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 'Share Tech Mono',Consolas,monospace}
+footer{padding-top:30px;padding-bottom:50px;color:var(--muted);font-size:13px;text-align:center}footer a{margin:0 8px;white-space:nowrap}
+@media(max-width:600px){nav ol{columns:1}.drives{grid-template-columns:1fr}.panel{padding:16px}.status label{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dead .led{animation:none}}
+
+#rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.16}
+@media(prefers-reduced-motion:reduce){#rain{display:none}}
